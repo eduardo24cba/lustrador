@@ -1,0 +1,43 @@
+{% load static %}
+{% load django_bootstrap5 %}
+
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {% bootstrap_css %}
+
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <title>Galería</title>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <div class="container-fluid p-0 vista-completa" id="main">
+        {% block content %}{% endblock %}
+    </div>
+    
+    {% block resenas %}{% endblock %}
+
+    <footer class="fixed-bottom p-2 mi-footer-navbar">
+        <div class="container-fluid d-flex flex-column flex-sm-row justify-content-between align-items-center px-3 px-md-4 gap-2 gap-sm-0">
+            
+            <!-- Marca / Logo -->
+            <a class="footer-brand text-white fw-bold text-decoration-none" href="#">Hugo Bustos</a>
+            
+            <!-- Enlaces del menú -->
+            <div class="footer-links d-flex gap-3 gap-md-4">
+                <a href="/galeria/" class="footer-item">Inicio</a>
+                <a href="/galeria/#proyectos" class="footer-item">Proyectos</a>
+                <a href="/galeria/#contacto" class="footer-item">Contacto</a>
+            </div>
+            
+            <!-- Año -->
+            <span class="text-white-50 small d-none d-sm-inline">© 2026</span>
+        </div>
+    </footer>
+
+    {% bootstrap_javascript %}
+</body>
+</html>

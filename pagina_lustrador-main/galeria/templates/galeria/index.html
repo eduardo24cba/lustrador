@@ -1,0 +1,155 @@
+
+{% extends "galeria/base.html" %}
+{% load static %}
+
+{% block head %}
+<title>Galería | Trabajos realizados</title>
+{% endblock %}
+
+{% block content %}
+
+<section class="portada" id="inicio">
+
+    <img class="portada-imagen"
+         src="{% static 'img/portada.jpeg' %}"
+         alt="Trabajo de restauración de muebles">
+
+    <div class="portada-capa"></div>
+
+    <div class="portada-contenido">
+
+        <span class="portada-subtitulo">
+            RESTAURACIÓN Y RENOVACIÓN
+        </span>
+
+        <h1>Restauramos historias</h1>
+
+        <p>
+            Recuperamos la belleza de cada mueble,
+            respetando su esencia y cuidando cada detalle.
+        </p>
+
+        <a href="#proyectos" class="portada-boton">
+            Conocé nuestros trabajos ↓
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="inicio-galeria"  id="proyectos">
+
+    <header class="inicio-header">
+        <span class="subtitulo-inicio">RESTAURACIÓN Y RENOVACIÓN</span>
+
+        <h1>Trabajos realizados</h1>
+
+        <p>
+            Cada mueble tiene una historia.
+            Descubrí algunos de nuestros trabajos y transformaciones.
+        </p>
+    </header>
+
+    <div class="contenedor-trabajos">
+
+        {% for trabajo in trabajos %}
+
+            <a href="{{ trabajo.get_absolute_url }}"
+               class="tarjeta-trabajo">
+
+                <div class="tarjeta-imagen">
+
+                    {% if trabajo.foto_portada %}
+
+                        <img src="{{ trabajo.foto_portada.imagen.url }}"
+                             alt="{{ trabajo.titulo }}"
+                             loading="lazy">
+
+                    {% else %}
+
+                        <div class="imagen-sin-foto">
+                            <span>Sin fotografía</span>
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="tarjeta-contenido">
+
+                    <h2>{{ trabajo.titulo }}</h2>
+
+                    <p>
+                        {{ trabajo.descripcion|truncatechars:110 }}
+                    </p>
+
+                    <span class="ver-trabajo">
+                        Ver proyecto →
+                    </span>
+
+                </div>
+
+            </a>
+
+        {% empty %}
+
+            <p class="sin-trabajos">
+                Todavía no hay trabajos publicados.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- SECCIÓN DE CONTACTO -->
+
+<section class="seccion-contacto" id="contacto">
+
+    <div class="contacto-contenido">
+
+        <span class="contacto-subtitulo">
+            ESTAMOS PARA AYUDARTE
+        </span>
+
+        <h2>¿Tenés un mueble para restaurar?</h2>
+
+        <p>
+            Cada proyecto comienza con una idea.
+            Contanos qué necesitás y conversemos sobre
+            cómo podemos darle una nueva vida a tu mueble.
+        </p>
+
+        <div class="contacto-enlaces">
+
+            <a href="https://wa.me/549XXXXXXXXXX"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="contacto-boton whatsapp">
+
+                <i class="fab fa-whatsapp"></i>
+                Contactanos por WhatsApp
+
+            </a>
+
+            <a href="https://www.instagram.com/TU_USUARIO/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="contacto-boton instagram">
+
+                <i class="fab fa-instagram"></i>
+                Seguinos en Instagram
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock %}

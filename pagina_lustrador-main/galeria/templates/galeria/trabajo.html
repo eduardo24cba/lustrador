@@ -1,0 +1,9 @@
+{% extends "galeria/base.html" %}
+{% block content %}
+    {{trabajo.titulo}}
+    {{trabajo.descripcion}}
+    {{trabajo.fecha}}
+    {% for imagen in trabajo.foto_set.all %}
+        <img src="{{imagen.imagen.url}}" width="500px" height="500px"/>
+    {% endfor %}
+{% endblock %}
